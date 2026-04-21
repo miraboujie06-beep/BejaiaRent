@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Hote - BejaiaRent.dz</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div style="display:flex;">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div style="padding:1.5rem;">
+        <a href="../../index.html" class="logo" style="margin-bottom:2rem;">
+          <div class="logo-icon">B</div>
+          <div><span class="logo-text">BejaiaRent<span>.dz</span></span></div>
+        </a>
+        <ul class="sidebar-nav">
+          <li><a href="index.html" class="active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Tableau de bord
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Mes biens
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Reservations
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Revenus
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Messages
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Avis
+          </a></li>
+          <li><a href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Parametres
+          </a></li>
+        </ul>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;border-top:1px solid var(--gray-200);">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bejaia-500),var(--med-500));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.875rem;">K</div>
+          <div>
+            <p style="font-weight:500;font-size:0.875rem;">Karim Benali</p>
+            <p style="font-size:0.75rem;color:var(--gray-500);">Hote verifie</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <div>
+          <h1 style="font-size:1.75rem;font-weight:700;">Tableau de bord hote</h1>
+          <p style="color:var(--gray-500);">Bon retour, voici un resume de votre activite</p>
+        </div>
+        <button class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un bien
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;">
+        <div class="card stat-card">
+          <div class="stat-header">
+            <div>
+              <p class="stat-label">Revenus totaux</p>
+              <p class="stat-value">125,000 DA</p>
+            </div>
+            <div style="width:40px;height:40px;border-radius:0.5rem;background:var(--bejaia-100);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bejaia-600)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+          </div>
+          <div class="stat-trend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +12% ce mois
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-header">
+            <div>
+              <p class="stat-label">Reservations</p>
+              <p class="stat-value">48</p>
+            </div>
+            <div style="width:40px;height:40px;border-radius:0.5rem;background:#dbeafe;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="stat-trend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +5 ce mois
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-header">
+            <div>
+              <p class="stat-label">Taux d'occupation</p>
+              <p class="stat-value">78%</p>
+            </div>
+            <div style="width:40px;height:40px;border-radius:0.5rem;background:#ede9fe;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+          </div>
+          <div class="stat-trend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +8% ce mois
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-header">
+            <div>
+              <p class="stat-label">Note moyenne</p>
+              <p class="stat-value">4.8</p>
+            </div>
+            <div style="width:40px;height:40px;border-radius:0.5rem;background:#fef3c7;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <div class="stat-trend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +0.2 ce mois
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent bookings -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;">
+        <div class="card" style="padding:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+            <h2 style="font-size:1.125rem;font-weight:600;">Reservations recentes</h2>
+            <a href="#" style="font-size:0.875rem;color:var(--bejaia-600);">Voir tout →</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:var(--gray-50);border-radius:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:40px;height:40px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <p style="font-weight:500;">Appartement vue mer</p>
+                  <p style="font-size:0.8125rem;color:var(--gray-500);">Amine K. · 15-18 Mai 2024</p>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <p style="font-weight:600;">13,500 DA</p>
+                <span style="font-size:0.75rem;padding:0.25rem 0.5rem;background:#dcfce7;color:#16a34a;border-radius:9999px;">Confirme</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:var(--gray-50);border-radius:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:40px;height:40px;border-radius:50%;background:#fef9c3;display:flex;align-items:center;justify-content:center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <p style="font-weight:500;">Studio centre-ville</p>
+                  <p style="font-size:0.8125rem;color:var(--gray-500);">Sarah B. · 20-22 Mai 2024</p>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <p style="font-weight:600;">5,600 DA</p>
+                <span style="font-size:0.75rem;padding:0.25rem 0.5rem;background:#fef9c3;color:#ca8a04;border-radius:9999px;">En attente</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:var(--gray-50);border-radius:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:40px;height:40px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <p style="font-weight:500;">Villa Sidi-Aich</p>
+                  <p style="font-size:0.8125rem;color:var(--gray-500);">Mohamed L. · 1-5 Juin 2024</p>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <p style="font-weight:600;">48,000 DA</p>
+                <span style="font-size:0.75rem;padding:0.25rem 0.5rem;background:#dcfce7;color:#16a34a;border-radius:9999px;">Confirme</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:1.5rem;">
+          <h2 style="font-size:1.125rem;font-weight:600;margin-bottom:1.5rem;">Performance</h2>
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.875rem;">
+                <span style="color:var(--gray-600);">Taux de reponse</span>
+                <span style="font-weight:600;">98%</span>
+              </div>
+              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:98%;background:var(--bejaia-500);border-radius:4px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.875rem;">
+                <span style="color:var(--gray-600);">Delai de reponse</span>
+                <span style="font-weight:600;">&lt; 1h</span>
+              </div>
+              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:95%;background:var(--med-500);border-radius:4px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.875rem;">
+                <span style="color:var(--gray-600);">Satisfaction</span>
+                <span style="font-weight:600;">4.8/5</span>
+              </div>
+              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:96%;background:var(--kabyle-500);border-radius:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Properties -->
+      <div class="card" style="padding:1.5rem;margin-top:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <h2 style="font-size:1.125rem;font-weight:600;">Mes biens</h2>
+          <a href="#" style="font-size:0.875rem;color:var(--bejaia-600);">Voir tout →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+          <div style="border:1px solid var(--gray-200);border-radius:0.75rem;overflow:hidden;">
+            <div style="position:relative;aspect-ratio:16/10;">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400" style="width:100%;height:100%;object-fit:cover;" alt="">
+              <span style="position:absolute;top:0.5rem;right:0.5rem;padding:0.25rem 0.5rem;background:#22c55e;color:white;font-size:0.75rem;border-radius:9999px;">Actif</span>
+            </div>
+            <div style="padding:1rem;">
+              <h3 style="font-weight:500;margin-bottom:0.5rem;">Appartement vue mer a Tichy</h3>
+              <p style="color:var(--bejaia-600);font-weight:600;">4,500 DA<span style="color:var(--gray-500);font-weight:400;font-size:0.8125rem;">/ nuit</span></p>
+            </div>
+          </div>
+          <div style="border:1px solid var(--gray-200);border-radius:0.75rem;overflow:hidden;">
+            <div style="position:relative;aspect-ratio:16/10;">
+              <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400" style="width:100%;height:100%;object-fit:cover;" alt="">
+              <span style="position:absolute;top:0.5rem;right:0.5rem;padding:0.25rem 0.5rem;background:#22c55e;color:white;font-size:0.75rem;border-radius:9999px;">Actif</span>
+            </div>
+            <div style="padding:1rem;">
+              <h3 style="font-weight:500;margin-bottom:0.5rem;">Dacia Logan 2023</h3>
+              <p style="color:var(--bejaia-600);font-weight:600;">3,500 DA<span style="color:var(--gray-500);font-weight:400;font-size:0.8125rem;">/ jour</span></p>
+            </div>
+          </div>
+          <div style="border:1px solid var(--gray-200);border-radius:0.75rem;overflow:hidden;">
+            <div style="position:relative;aspect-ratio:16/10;">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400" style="width:100%;height:100%;object-fit:cover;" alt="">
+              <span style="position:absolute;top:0.5rem;right:0.5rem;padding:0.25rem 0.5rem;background:#eab308;color:white;font-size:0.75rem;border-radius:9999px;">En attente</span>
+            </div>
+            <div style="padding:1rem;">
+              <h3 style="font-weight:500;margin-bottom:0.5rem;">Studio moderne centre-ville</h3>
+              <p style="color:var(--bejaia-600);font-weight:600;">2,800 DA<span style="color:var(--gray-500);font-weight:400;font-size:0.8125rem;">/ nuit</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

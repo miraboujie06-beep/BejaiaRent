@@ -1,0 +1,755 @@
+// Schéma Prisma complet pour BejaiaRent.dz
+// Marketplace de location d'appartements et voitures à Béjaïa
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// MODÈLE UTILISATEUR
+// ============================================
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  emailVerified     DateTime?
+  phone             String?   @unique
+  phoneVerified     Boolean   @default(false)
+  password          String?   // Pour auth par email/mot de passe
+  name              String?
+  firstName         String?
+  lastName          String?
+  image             String?
+  
+  // Rôles
+  role              UserRole  @default(CLIENT)
+  
+  // Statut vérification hôte
+  hostStatus        HostStatus @default(NONE)
+  hostVerifiedAt    DateTime?
+  
+  // Documents de vérification (hôte)
+  idCardFront       String?   // URL photo CNI recto
+  idCardBack        String?   // URL photo CNI verso
+  idCardNumber      String?   // Numéro CNI
+  
+  // Pour location de voitures
+  driverLicense     String?   // URL permis de conduire
+  driverLicenseNumber String?
+  
+  // Adresse
+  address           String?
+  city              String    @default("Béjaïa")
+  wilaya            String    @default("Béjaïa")
+  
+  // Préférences
+  preferredLanguage String    @default("fr") // fr | ar
+  preferredCurrency String    @default("DZD")
+  
+  // 2FA
+  twoFactorEnabled  Boolean   @default(false)
+  twoFactorSecret   String?
+  
+  // Relations
+  accounts          Account[]
+  sessions          Session[]
+  
+  // En tant que client
+  bookings          Booking[]
+  reviews           Review[]
+  messagesSent      Message[] @relation("MessagesSent")
+  messagesReceived  Message[] @relation("MessagesReceived")
+  notifications     Notification[]
+  
+  // En tant qu'hôte
+  properties        Property[]
+  
+  // Paiements reçus (hôte)
+  hostPayments      HostPayment[]
+  
+  // Litiges
+  disputesCreated   Dispute[] @relation("DisputesCreated")
+  disputesAssigned  Dispute[] @relation("DisputesAssigned")
+  
+  // Timestamps
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  lastLoginAt       DateTime?
+  
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ============================================
+// MODÈLE BIEN (APPARTEMENT OU VOITURE)
+// ============================================
+model Property {
+  id                String        @id @default(cuid())
+  
+  // Type de bien
+  type              PropertyType
+  
+  // Propriétaire (hôte)
+  ownerId           String
+  owner             User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  
+  // Informations de base
+  title             String
+  titleAr           String?       // Titre en arabe
+  description       String        @db.Text
+  descriptionAr     String?       @db.Text
+  
+  // Localisation
+  address           String
+  city              String        @default("Béjaïa")
+  wilaya            String        @default("Béjaïa")
+  postalCode        String?
+  latitude          Float
+  longitude         Float
+  
+  // Photos
+  photos            PropertyPhoto[]
+  
+  // Prix (en DZD)
+  pricePerNight     Float         // Prix de base
+  priceHighSeason   Float?        // Prix haute saison (été pour voitures)
+  priceLowSeason    Float?        // Prix basse saison
+  cleaningFee       Float?        @default(0)
+  securityDeposit   Float?        @default(0)
+  
+  // Capacité
+  maxGuests         Int
+  bedrooms          Int?          // Pour appartements
+  beds              Int?          // Pour appartements
+  bathrooms         Float?        // Pour appartements
+  
+  // Pour voitures
+  carBrand          String?       // Marque
+  carModel          String?       // Modèle
+  carYear           Int?          // Année
+  carTransmission   Transmission? // Manuelle | Automatique
+  carFuelType       FuelType?     // Essence | Diesel | Électrique | Hybride
+  carSeats          Int?          // Nombre de places
+  carDoors          Int?          // Nombre de portes
+  carMileage        Int?          // Kilométrage
+  carInsuranceIncluded Boolean?   @default(false)
+  
+  // Équipements
+  amenities         Amenity[]
+  
+  // Règles de la maison
+  houseRules        String?       @db.Text
+  checkInTime       String        @default("14:00")
+  checkOutTime      String        @default("11:00")
+  minNights         Int           @default(1)
+  maxNights         Int?          
+  instantBooking    Boolean       @default(false) // Réservation instantanée ou demande
+  
+  // Disponibilités
+  availability      Availability[]
+  
+  // Statut
+  status            PropertyStatus @default(PENDING)
+  
+  // Validation admin
+  moderatedAt       DateTime?
+  moderatedBy       String?
+  moderationNotes   String?
+  
+  // Statistiques
+  viewCount         Int           @default(0)
+  bookingCount      Int           @default(0)
+  totalRevenue      Float         @default(0)
+  
+  // Relations
+  bookings          Booking[]
+  reviews           Review[]
+  
+  // Timestamps
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  
+  @@index([ownerId])
+  @@index([type])
+  @@index([city])
+  @@index([status])
+  @@index([pricePerNight])
+  @@map("properties")
+}
+
+model PropertyPhoto {
+  id          String    @id @default(cuid())
+  propertyId  String
+  property    Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url         String
+  caption     String?
+  isPrimary   Boolean   @default(false)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  
+  @@index([propertyId])
+  @@map("property_photos")
+}
+
+model Amenity {
+  id          String      @id @default(cuid())
+  name        String      // Nom unique de l'équipement
+  nameAr      String?     // Nom en arabe
+  icon        String?     // Nom de l'icône Lucide
+  category    AmenityCategory
+  properties  Property[]
+  
+  @@unique([name])
+  @@map("amenities")
+}
+
+model Availability {
+  id          String    @id @default(cuid())
+  propertyId  String
+  property    Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  date        DateTime  @db.Date
+  isAvailable Boolean   @default(true)
+  price       Float?    // Prix spécifique pour cette date
+  note        String?
+  
+  @@unique([propertyId, date])
+  @@index([propertyId])
+  @@index([date])
+  @@map("availabilities")
+}
+
+// ============================================
+// MODÈLE RÉSERVATION
+// ============================================
+model Booking {
+  id                String          @id @default(cuid())
+  
+  // Bien réservé
+  propertyId        String
+  property          Property        @relation(fields: [propertyId], references: [id])
+  
+  // Client
+  userId            String
+  user              User            @relation(fields: [userId], references: [id])
+  
+  // Dates
+  checkIn           DateTime        @db.Date
+  checkOut          DateTime        @db.Date
+  nights            Int
+  
+  // Nombre de voyageurs
+  guests            Int
+  guestDetails      Json?           // { adults: number, children: number, infants: number }
+  
+  // Prix détaillé
+  pricePerNight     Float
+  subtotal          Float           // nights * pricePerNight
+  cleaningFee       Float           @default(0)
+  securityDeposit   Float           @default(0)
+  serviceFee        Float           // Commission plateforme (15%)
+  totalAmount       Float           // Montant total à payer
+  
+  // Commission
+  platformCommission Float          // 15% du subtotal
+  hostEarnings      Float           // 85% du subtotal + frais
+  
+  // Statut
+  status            BookingStatus   @default(PENDING)
+  
+  // Type de réservation
+  bookingType       BookingType     @default(REQUEST) // INSTANT ou REQUEST
+  
+  // Réponse de l'hôte (si demande)
+  hostResponse      HostResponse?   
+  hostRespondedAt   DateTime?
+  hostResponseNote  String?
+  
+  // Paiement
+  payment           Payment?
+  
+  // Contrat
+  contractUrl       String?         // URL du PDF généré
+  contractSignedAt  DateTime?
+  
+  // Reviews
+  review            Review?
+  
+  // Messages
+  messages          Message[]
+  
+  // Litige
+  dispute           Dispute?
+  
+  // Timestamps
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  cancelledAt       DateTime?
+  cancellationReason String?
+  
+  @@index([propertyId])
+  @@index([userId])
+  @@index([status])
+  @@index([checkIn])
+  @@map("bookings")
+}
+
+// ============================================
+// MODÈLE PAIEMENT
+// ============================================
+model Payment {
+  id                String          @id @default(cuid())
+  
+  // Réservation associée
+  bookingId         String          @unique
+  booking           Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  // Méthode de paiement
+  method            PaymentMethod
+  
+  // Statut
+  status            PaymentStatus   @default(PENDING)
+  
+  // Montants
+  amount            Float           // Montant payé
+  currency          String          @default("DZD")
+  
+  // Pour paiement par carte (SATIM/Sadeem placeholder)
+  transactionId     String?         // ID transaction externe
+  gatewayResponse   Json?           // Réponse complète de la passerelle
+  
+  // Pour CCP/BaridiMob
+  ccpAccountNumber  String?         // Numéro de compte CCP
+  ccpReceiptUrl     String?         // URL du reçu uploadé
+  ccpTransactionNum String?         // Numéro de transaction CCP
+  
+  // Pour WhatsApp
+  whatsappProofUrl  String?         // URL de la preuve WhatsApp
+  whatsappMessageId String?         // ID du message WhatsApp
+  
+  // Validation manuelle (CCP/WhatsApp)
+  validatedBy       String?         // Admin qui a validé
+  validatedAt       DateTime?
+  validationNotes   String?
+  
+  // Remboursement
+  refundedAt        DateTime?
+  refundAmount      Float?
+  refundReason      String?
+  
+  // Timestamps
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  
+  @@index([bookingId])
+  @@index([status])
+  @@index([method])
+  @@map("payments")
+}
+
+// Paiements aux hôtes (commission)
+model HostPayment {
+  id                String          @id @default(cuid())
+  hostId            String
+  host              User            @relation(fields: [hostId], references: [id])
+  
+  bookingId         String
+  amount            Float
+  status            HostPaymentStatus @default(PENDING)
+  
+  // Méthode de paiement à l'hôte
+  paymentMethod     String?         // CCP, BaridiMob, virement
+  paymentDetails    Json?           // Infos du compte
+  
+  paidAt            DateTime?
+  transactionRef    String?
+  
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  
+  @@index([hostId])
+  @@index([status])
+  @@map("host_payments")
+}
+
+// ============================================
+// MODÈLE AVIS/REVIEWS
+// ============================================
+model Review {
+  id                String          @id @default(cuid())
+  
+  // Réservation associée
+  bookingId         String          @unique
+  booking           Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  // Auteur (le client)
+  userId            String
+  user              User            @relation(fields: [userId], references: [id])
+  
+  // Bien évalué
+  propertyId        String
+  property          Property        @relation(fields: [propertyId], references: [id])
+  
+  // Notes
+  overallRating     Int             // 1-5
+  cleanliness       Int?            // Pour appartements
+  communication     Int?
+  checkIn           Int?
+  accuracy          Int?
+  location          Int?
+  value             Int?
+  
+  // Pour voitures
+  carCondition      Int?
+  carCleanliness    Int?
+  
+  // Commentaire
+  comment           String          @db.Text
+  commentAr         String?         @db.Text
+  
+  // Réponse de l'hôte
+  hostResponse      String?         @db.Text
+  hostRespondedAt   DateTime?
+  
+  // Modération
+  isVisible         Boolean         @default(true)
+  moderatedAt       DateTime?
+  moderatedBy       String?
+  moderationReason  String?
+  
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  
+  @@index([propertyId])
+  @@index([userId])
+  @@index([overallRating])
+  @@map("reviews")
+}
+
+// ============================================
+// MODÈLE MESSAGERIE
+// ============================================
+model Message {
+  id                String          @id @default(cuid())
+  
+  // Conversation/Booking
+  bookingId         String?
+  booking           Booking?        @relation(fields: [bookingId], references: [id])
+  
+  // Expéditeur
+  senderId          String
+  sender            User            @relation("MessagesSent", fields: [senderId], references: [id])
+  
+  // Destinataire
+  receiverId        String
+  receiver          User            @relation("MessagesReceived", fields: [receiverId], references: [id])
+  
+  // Contenu
+  content           String          @db.Text
+  contentAr         String?         @db.Text
+  
+  // Pièces jointes
+  attachments       MessageAttachment[]
+  
+  // Statut
+  isRead            Boolean         @default(false)
+  readAt            DateTime?
+  
+  createdAt         DateTime        @default(now())
+  
+  @@index([bookingId])
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+model MessageAttachment {
+  id          String    @id @default(cuid())
+  messageId   String
+  message     Message   @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  url         String
+  type        String    // image, pdf, etc.
+  name        String
+  size        Int       // en bytes
+  createdAt   DateTime  @default(now())
+  
+  @@index([messageId])
+  @@map("message_attachments")
+}
+
+// ============================================
+// MODÈLE NOTIFICATIONS
+// ============================================
+model Notification {
+  id                String              @id @default(cuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type              NotificationType
+  title             String
+  titleAr           String?
+  message           String              @db.Text
+  messageAr         String?             @db.Text
+  
+  // Données additionnelles
+  data              Json?
+  
+  // Liens
+  actionUrl         String?
+  
+  // Canaux
+  emailSent         Boolean             @default(false)
+  emailSentAt       DateTime?
+  pushSent          Boolean             @default(false)
+  pushSentAt        DateTime?
+  whatsappSent      Boolean             @default(false)
+  whatsappSentAt    DateTime?
+  smsSent           Boolean             @default(false)
+  smsSentAt         DateTime?
+  
+  // Statut
+  isRead            Boolean             @default(false)
+  readAt            DateTime?
+  
+  createdAt         DateTime            @default(now())
+  
+  @@index([userId])
+  @@index([isRead])
+  @@index([type])
+  @@map("notifications")
+}
+
+// ============================================
+// MODÈLE LITIGES
+// ============================================
+model Dispute {
+  id                String          @id @default(cuid())
+  
+  // Réservation concernée
+  bookingId         String          @unique
+  booking           Booking         @relation(fields: [bookingId], references: [id])
+  
+  // Créateur du litige
+  createdById       String
+  createdBy         User            @relation("DisputesCreated", fields: [createdById], references: [id])
+  
+  // Admin assigné
+  assignedToId      String?
+  assignedTo        User?           @relation("DisputesAssigned", fields: [assignedToId], references: [id])
+  
+  // Type et raison
+  type              DisputeType
+  reason            String          @db.Text
+  
+  // Statut
+  status            DisputeStatus   @default(OPEN)
+  
+  // Résolution
+  resolution        String?         @db.Text
+  resolutionAmount  Float?          // Montant remboursé ou compensé
+  resolvedAt        DateTime?
+  
+  // Preuves
+  evidenceUrls      String[]        // URLs des pièces jointes
+  
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  
+  @@index([bookingId])
+  @@index([status])
+  @@map("disputes")
+}
+
+// ============================================
+// MODÈLE CONFIGURATION ADMIN
+// ============================================
+model SiteConfig {
+  id                String    @id @default(cuid())
+  key               String    @unique
+  value             Json
+  description       String?
+  updatedAt         DateTime  @updatedAt
+  updatedBy         String?
+  
+  @@map("site_configs")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum UserRole {
+  CLIENT
+  HOST
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum HostStatus {
+  NONE          // Pas hôte
+  PENDING       // En attente de vérification
+  VERIFIED      // Vérifié
+  REJECTED      // Rejeté
+  SUSPENDED     // Suspendu
+}
+
+enum PropertyType {
+  APARTMENT
+  HOUSE
+  VILLA
+  STUDIO
+  ROOM
+  CAR
+  VAN
+  SUV
+  MOTORCYCLE
+}
+
+enum PropertyStatus {
+  PENDING       // En attente de modération
+  ACTIVE        // En ligne
+  INACTIVE      // Hors ligne (par l'hôte)
+  REJECTED      // Rejeté par admin
+  SUSPENDED     // Suspendu
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum FuelType {
+  GASOLINE      // Essence
+  DIESEL        // Diesel
+  ELECTRIC      // Électrique
+  HYBRID        // Hybride
+}
+
+enum AmenityCategory {
+  GENERAL       // Général
+  KITCHEN       // Cuisine
+  BATHROOM      // Salle de bain
+  ENTERTAINMENT // Divertissement
+  OUTDOOR       // Extérieur
+  SAFETY        // Sécurité
+  CAR_FEATURES  // Options voiture
+}
+
+enum BookingStatus {
+  PENDING       // En attente de paiement ou validation hôte
+  CONFIRMED     // Confirmée
+  CHECKED_IN    // Client arrivé
+  CHECKED_OUT   // Séjour terminé
+  CANCELLED     // Annulée
+  COMPLETED     // Terminée et review faite
+}
+
+enum BookingType {
+  INSTANT       // Réservation instantanée
+  REQUEST       // Demande à l'hôte
+}
+
+enum HostResponse {
+  ACCEPTED      // Hôte a accepté
+  DECLINED      // Hôte a refusé
+}
+
+enum PaymentMethod {
+  CREDIT_CARD   // Carte bancaire (SATIM/Sadeem)
+  CCP           // CCP / BaridiMob
+  WHATSAPP      // Paiement via WhatsApp
+  CASH_ON_ARRIVAL // Paiement à l'arrivée
+}
+
+enum PaymentStatus {
+  PENDING       // En attente
+  PROCESSING    // En cours de traitement
+  COMPLETED     // Payé
+  FAILED        // Échoué
+  REFUNDED      // Remboursé
+  CANCELLED     // Annulé
+}
+
+enum HostPaymentStatus {
+  PENDING       // En attente
+  PROCESSING    // En cours
+  PAID          // Payé
+  FAILED        // Échoué
+}
+
+enum NotificationType {
+  BOOKING_CREATED
+  BOOKING_CONFIRMED
+  BOOKING_CANCELLED
+  PAYMENT_RECEIVED
+  PAYMENT_VALIDATED
+  HOST_REQUEST
+  HOST_RESPONSE
+  NEW_MESSAGE
+  REVIEW_RECEIVED
+  REVIEW_RESPONSE
+  CHECKIN_REMINDER
+  CHECKOUT_REMINDER
+  DISPUTE_CREATED
+  DISPUTE_RESOLVED
+  ACCOUNT_VERIFIED
+  PROMOTION
+}
+
+enum DisputeType {
+  NO_SHOW           // Client ne s'est pas présenté
+  PROPERTY_ISSUE    // Problème avec le bien
+  PAYMENT_ISSUE     // Problème de paiement
+  DAMAGE            // Dégâts
+  CLEANLINESS       // Propreté
+  OTHER             // Autre
+}
+
+enum DisputeStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
